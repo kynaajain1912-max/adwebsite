@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet Coke ✨ The Fizzy Universe</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&family=Fredoka+One&display=swap');
+
+  :root {
+    --red: #E8002D;
+    --pink: #FF6B9D;
+    --blush: #FFD6E7;
+    --silver: #C0C8D0;
+    --dark: #1A1A2E;
+    --cream: #FFF8F0;
+    --gold: #FFD700;
+    --mint: #B5EAD7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,.35);
+  }
+  .nav-logo { font-family: 'Pacifico', cursive; color: var(--red); font-size: 1.6rem; }
+  .nav-logo span { color: #fff; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { color: #ccc; text-decoration: none; font-weight: 700; font-size: .9rem; letter-spacing: .05em; transition: color .2s; }
+  .nav-links a:hover { color: var(--pink); }
+  .cart-btn {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: .9rem;
+    transition: transform .15s;
+  }
+  .cart-btn:hover { transform: scale(1.06); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #2d0a1a 60%, #4a0020 100%);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(232,0,45,.18) 0%, transparent 70%);
+  }
+  .bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100%) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: .6; }
+    100% { transform: translateY(-120vh) scale(1); opacity: 0; }
+  }
+  .hero-badge {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 900;
+    font-size: .85rem;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+    letter-spacing: .05em;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 12px;
+    text-shadow: 0 4px 30px rgba(232,0,45,.5);
+  }
+  .hero h1 span { color: var(--red); }
+  .hero p {
+    color: #e0c0cc;
+    font-size: 1.15rem;
+    max-width: 480px;
+    margin: 0 auto 30px;
+    font-weight: 600;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 6px 24px rgba(232,0,45,.5);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(232,0,45,.6); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,.4);
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .btn-outline:hover { border-color: var(--pink); color: var(--pink); }
+
+  /* first-purchase banner */
+  .first-purchase-banner {
+    background: linear-gradient(90deg, var(--red), var(--pink), #ff4757, var(--red));
+    background-size: 300% 100%;
+    animation: shimmer 3s linear infinite;
+    color: #fff;
+    text-align: center;
+    padding: 12px 20px;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: .04em;
+  }
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:300%} }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 70px 20px; }
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+  .section-title span { color: var(--red); }
+  .section-sub {
+    text-align: center;
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 46px;
+    font-weight: 600;
+  }
+
+  /* ── CAN GRID ── */
+  .cans-section { background: #fff; }
+  .cans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .can-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 28px 20px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    border: 2px solid transparent;
+  }
+  .can-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.12);
+    border-color: var(--pink);
+  }
+  .can-emoji {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.15));
+    transition: transform .2s;
+  }
+  .can-card:hover .can-emoji { transform: scale(1.12) rotate(-4deg); }
+  .can-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .can-desc {
+    font-size: .8rem;
+    color: #999;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .can-price {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .add-to-cart {
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .add-to-cart:hover { background: var(--red); }
+  .new-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: .65rem;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: .06em;
+  }
+
+  /* ── SUMMER SALE ── */
+  .summer-section {
+    background: linear-gradient(135deg, #fff4b8, #ffe0a0, #ffd6e7);
+    position: relative;
+    overflow: hidden;
+  }
+  .summer-section::before {
+    content: '☀️🌊🌴';
+    position: absolute;
+    font-size: 8rem;
+    opacity: .07;
+    top: -20px;
+    right: -20px;
+  }
+
+  /* ── COMBOS ── */
+  .combos-section { background: #f9f0ff; }
+  .combos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .combo-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 6px 30px rgba(0,0,0,.07);
+    transition: transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .combo-card:hover { transform: translateY(-6px); }
+  .combo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+  }
+  .combo-summer::before { background: linear-gradient(90deg, #ff9a56, #ffce00, #56cfff); }
+  .combo-night::before { background: linear-gradient(90deg, #6c63ff, #ff6584, #43cbff); }
+  .combo-dessert::before { background: linear-gradient(90deg, #f6a0c8, #c97d4e, #e8c99a); }
+  .combo-cans { font-size: 3.5rem; margin: 14px 0 10px; display: block; }
+  .combo-label {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 900;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+  .combo-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .combo-desc { color: #888; font-size: .9rem; margin-bottom: 16px; font-weight: 600; }
+  .combo-price-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+  .combo-original { text-decoration: line-through; color: #bbb; font-size: .95rem; }
+  .combo-sale { font-size: 1.6rem; font-weight: 900; color: var(--red); font-family: 'Fredoka One', cursive; }
+  .combo-save { background: #e8ffe8; color: #2d8a2d; font-size: .75rem; font-weight: 900; padding: 3px 10px; border-radius: 20px; }
+
+  /* ── KEYCHAINS ── */
+  .keychains-section { background: #fff; }
+  .kc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .kc-card {
+    background: linear-gradient(145deg, #fff5f8, #fff);
+    border-radius: 20px;
+    padding: 26px 16px 20px;
+    text-align: center;
+    border: 2px solid #ffe0ea;
+    transition: transform .2s;
+    cursor: pointer;
+  }
+  .kc-card:hover { transform: scale(1.05); border-color: var(--pink); }
+  .kc-emoji { font-size: 3.8rem; display: block; margin-bottom: 8px; }
+  .kc-name { font-family: 'Fredoka One', cursive; font-size: 1rem; margin-bottom: 4px; }
+  .kc-price { color: var(--red); font-weight: 900; font-size: .95rem; }
+
+  /* ── STANLEY ── */
+  .stanley-section {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213e 100%);
+    color: #fff;
+  }
+  .stanley-section .section-title { color: #fff; }
+  .stanley-section .section-sub { color: #aaa; }
+  .stanley-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .stanley-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 24px;
+    padding: 32px 20px 24px;
+    text-align: center;
+    transition: transform .2s, background .2s;
+    cursor: pointer;
+  }
+  .stanley-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+  .stanley-emoji { font-size: 5rem; display: block; margin-bottom: 12px; }
+  .stanley-name { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 4px; color: #fff; }
+  .stanley-desc { color: #9ab; font-size: .8rem; margin-bottom: 12px; }
+  .stanley-price { color: var(--gold); font-weight: 900; font-size: 1.2rem; margin-bottom: 14px; }
+  .add-to-cart-dark {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .add-to-cart-dark:hover { transform: scale(1.06); }
+
+  /* ── LIP SMACKERS ── */
+  .lip-section { background: linear-gradient(135deg, #ffe0f0, #fff0f8, #ffd6f0); }
+  .lip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .lip-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px 18px 20px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(255, 107, 157, .15);
+    transition: transform .2s;
+    cursor: pointer;
+  }
+  .lip-card:hover { transform: translateY(-6px); }
+  .lip-emoji { font-size: 4rem; display: block; margin-bottom: 10px; }
+  .lip-name { font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin-bottom: 4px; color: var(--dark); }
+  .lip-flavor { color: #d9608d; font-size: .8rem; font-weight: 700; margin-bottom: 10px; }
+  .lip-price { color: var(--red); font-weight: 900; margin-bottom: 12px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: #aaa;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+  footer .footer-logo { font-family: 'Pacifico', cursive; color: var(--red); font-size: 1.8rem; margin-bottom: 10px; }
+  footer a { color: var(--pink); text-decoration: none; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--dark);
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: .9rem;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all .3s;
+    z-index: 999;
+    border-left: 4px solid var(--pink);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* responsive */
+  @media(max-width:600px) {
+    nav { padding: 12px 16px; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🛒 Added to cart!</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Diet <span>Coke</span> ✨</div>
+  <ul class="nav-links">
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#combos">Combos</a></li>
+    <li><a href="#keychains">Keychains</a></li>
+    <li><a href="#stanley">Stanley</a></li>
+    <li><a href="#lip">Lip Smackers</a></li>
+  </ul>
+  <button class="cart-btn">🛒 Cart (0)</button>
+</nav>
+
+<!-- FIRST PURCHASE BANNER -->
+<div class="first-purchase-banner">
+  🎉 FIRST PURCHASE? Get 15% OFF automatically at checkout — no code needed! 🎉
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bubbles" id="bubbles"></div>
+  <div class="hero-badge">🌟 ZERO SUGAR · ALL THE FIZZ</div>
+  <h1>The Fizzy <span>Universe</span><br>of Diet Coke</h1>
+  <p>12 iconic flavors. Adorable merch. Your new obsession starts here.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="document.getElementById('flavors').scrollIntoView({behavior:'smooth'})">Shop All Flavors 🥤</button>
+    <button class="btn-outline" onclick="document.getElementById('combos').scrollIntoView({behavior:'smooth'})">View Combos 🎁</button>
+  </div>
+</section>
+
+<!-- FLAVORS -->
+<section class="cans-section" id="flavors">
+  <h2 class="section-title">All <span>Flavors</span> 🥤</h2>
+  <p class="section-sub">Pick your vibe — or collect them all.</p>
+  <div class="cans-grid" id="cansGrid"></div>
+</section>
+
+<!-- SUMMER SALE -->
+<section class="summer-section" id="summer">
+  <h2 class="section-title">☀️ Summer <span>Sale</span></h2>
+  <p class="section-sub">Hot season, cool sips — limited time deals on our sunniest flavors!</p>
+  <div class="cans-grid" id="summerGrid"></div>
+</section>
+
+<!-- COMBOS -->
+<section class="combos-section" id="combos">
+  <h2 class="section-title">🎁 Combo <span>Packs</span></h2>
+  <p class="section-sub">Better together. More fizz, more savings.</p>
+  <div class="combos-grid" id="combosGrid"></div>
+</section>
+
+<!-- KEYCHAINS -->
+<section class="keychains-section" id="keychains">
+  <h2 class="section-title">🔑 Cute <span>Keychains</span></h2>
+  <p class="section-sub">Mini Diet Coke cans to carry everywhere — squishable, sparkly, adorable.</p>
+  <div class="kc-grid" id="kcGrid"></div>
+</section>
+
+<!-- STANLEY -->
+<section class="stanley-section" id="stanley">
+  <h2 class="section-title">🥤 Diet Coke <span style="color:var(--gold)">Stanley</span> Tumblers</h2>
+  <p class="section-sub">40 oz. of pure aesthetic. Keeps your Diet Coke icy for 24 hours.</p>
+  <div class="stanley-grid" id="stanleyGrid"></div>
+</section>
+
+<!-- LIP SMACKERS -->
+<section class="lip-section" id="lip">
+  <h2 class="section-title">💋 Diet Coke <span>Lip Smackers</span></h2>
+  <p class="section-sub">Flavored lip balms that taste like your favorite can — kissably cute.</p>
+  <div class="lip-grid" id="lipGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Diet Coke ✨</div>
+  <p>© 2025 The Fizzy Universe · All Rights Reserved</p>
+  <p style="margin-top:8px;">Questions? <a href="#">hello@dietcokeuniverse.com</a></p>
+  <p style="margin-top:16px; font-size:.75rem; color:#555;">This is a fan-made concept store. Diet Coke is a registered trademark of The Coca-Cola Company.</p>
+</footer>
+
+<script>
+// ── DATA ─────────────────────────────────────────────
+const flavors = [
+  { name:'Original', emoji:'🥤', desc:'The classic. Bold & crisp.', price:2.49, color:'#C0C8D0' },
+  { name:'Cherry', emoji:'🍒', desc:'Sweet-tart cherry zing.', price:2.49, color:'#C0392B', isNew:false },
+  { name:'Lemonade', emoji:'🍋', desc:'Citrusy sunshine in a can.', price:2.49, color:'#F9CA24' },
+  { name:'Gummy Bear', emoji:'🐻', desc:'Fruity & playful rainbow.', price:2.79, color:'#FF6B9D', isNew:true },
+  { name:'Chocolate', emoji:'🍫', desc:'Rich cocoa meets fizz.', price:2.79, color:'#7B4F2E', isNew:true },
+  { name:'Vanilla', emoji:'🍦', desc:'Creamy dreamy vanilla.', price:2.49, color:'#F5E6C8' },
+  { name:'Grape', emoji:'🍇', desc:'Deep purple grape bliss.', price:2.49, color:'#6C3483' },
+  { name:'Litchi', emoji:'🌸', desc:'Floral & tropical lychee.', price:2.79, color:'#FF8FAB', isNew:true },
+  { name:'Mango', emoji:'🥭', desc:'Sun-ripened tropical mango.', price:2.79, color:'#F39C12', isNew:true },
+  { name:'Brownie', emoji:'🍩', desc:'Fudgy brownie float vibes.', price:2.79, color:'#5D4037', isNew:true },
+  { name:'Cake', emoji:'🎂', desc:'Birthday cake every day!', price:2.79, color:'#F8BBD9', isNew:true },
+  { name:'Watermelon', emoji:'🍉', desc:'Summer in every sip.', price:2.49, color:'#F44336' },
+  { name:'Peach', emoji:'🍑', desc:'Soft, fuzzy, & sweet.', price:2.49, color:'#FFAB76' },
+  { name:'Strawberry', emoji:'🍓', desc:'Fresh strawberry crush.', price:2.49, color:'#E91E63' },
+  { name:'Blueberry', emoji:'🫐', desc:'Wild blueberry fields.', price:2.49, color:'#3F51B5' },
+  { name:'Pineapple', emoji:'🍍', desc:'Tropical & tangy.', price:2.49, color:'#FFC107' },
+];
+
+const summerFlavors = ['Litchi','Mango','Grape'];
+
+const combos = [
+  {
+    id:'summer', label:'SUMMER SALE 🌞',
+    title:'Tropic Summer Pack',
+    class:'combo-summer',
+    cans:'🌸🥭🍇',
+    desc:'Litchi · Mango · Grape — 3 cans + exclusive sunglasses sticker',
+    original:'$8.97', sale:'$6.99', save:'Save $1.98',
+    items:3
+  },
+  {
+    id:'night', label:'FAN FAVOURITE 💜',
+    title:'Midnight Dessert Pack',
+    class:'combo-night',
+    cans:'🍫🍩🎂',
+    desc:'Chocolate · Brownie · Cake — pure dessert, zero guilt',
+    original:'$8.37', sale:'$6.49', save:'Save $1.88',
+    items:3
+  },
+  {
+    id:'dessert', label:'SWEET DREAMS 🍬',
+    title:'Candy Crush Bundle',
+    class:'combo-dessert',
+    cans:'🐻🍦🍓',
+    desc:'Gummy Bear · Vanilla · Strawberry — the sweetest trio',
+    original:'$7.77', sale:'$5.99', save:'Save $1.78',
+    items:3
+  },
+];
+
+const keychains = [
+  { name:'Original', emoji:'🥤', price:'$7.99' },
+  { name:'Cherry', emoji:'🍒', price:'$7.99' },
+  { name:'Lemonade', emoji:'🍋', price:'$7.99' },
+  { name:'Gummy Bear', emoji:'🐻', price:'$8.99' },
+  { name:'Mango', emoji:'🥭', price:'$8.99' },
+  { name:'Litchi', emoji:'🌸', price:'$8.99' },
+  { name:'Grape', emoji:'🍇', price:'$7.99' },
+  { name:'Chocolate', emoji:'🍫', price:'$8.99' },
+  { name:'Strawberry', emoji:'🍓', price:'$7.99' },
+  { name:'Vanilla', emoji:'🍦', price:'$7.99' },
+  { name:'Watermelon', emoji:'🍉', price:'$7.99' },
+  { name:'Cake', emoji:'🎂', price:'$8.99' },
+  { name:'Brownie', emoji:'🍩', price:'$8.99' },
+  { name:'Peach', emoji:'🍑', price:'$7.99' },
+  { name:'Blueberry', emoji:'🫐', price:'$7.99' },
+  { name:'Pineapple', emoji:'🍍', price:'$7.99' },
+];
+
+const stanleys = [
+  { name:'Classic Red', emoji:'🟥', desc:'Signature Diet Coke red', price:'$44.99', color:'var(--red)' },
+  { name:'Cherry Blush', emoji:'🌹', desc:'Deep cherry red x silver', price:'$46.99', color:'#C0392B' },
+  { name:'Mango Sunrise', emoji:'🧡', desc:'Warm golden orange', price:'$46.99', color:'#F39C12' },
+  { name:'Litchi Petal', emoji:'🌸', desc:'Soft pink floral edition', price:'$46.99', color:'#FF8FAB' },
+  { name:'Midnight Grape', emoji:'💜', desc:'Deep purple luxury', price:'$46.99', color:'#6C3483' },
+  { name:'Lemon Drop', emoji:'💛', desc:'Bright citrus yellow', price:'$46.99', color:'#F9CA24' },
+  { name:'Chocolate Glam', emoji:'🤎', desc:'Rich espresso brown', price:'$46.99', color:'#5D4037' },
+  { name:'Frosted Vanilla', emoji:'🤍', desc:'Dreamy pearlescent white', price:'$46.99', color:'#F5E6C8' },
+];
+
+const lipSmackers = [
+  { name:'Original Diet Coke', emoji:'💋', flavor:'Classic Cola', price:'$4.99' },
+  { name:'Cherry Kiss', emoji:'🍒', flavor:'Cherry Cola', price:'$4.99' },
+  { name:'Lemon Gloss', emoji:'🍋', flavor:'Lemonade', price:'$4.99' },
+  { name:'Mango Bliss', emoji:'🥭', flavor:'Tropical Mango', price:'$4.99' },
+  { name:'Litchi Pout', emoji:'🌸', flavor:'Floral Lychee', price:'$4.99' },
+  { name:'Vanilla Dream', emoji:'🍦', flavor:'Vanilla Cream', price:'$4.99' },
+  { name:'Grape Crush', emoji:'🍇', flavor:'Sweet Grape', price:'$4.99' },
+  { name:'Strawberry Pop', emoji:'🍓', flavor:'Fresh Strawberry', price:'$4.99' },
+  { name:'Gummy Glam', emoji:'🐻', flavor:'Rainbow Gummy', price:'$5.49' },
+  { name:'Cake Batter Babe', emoji:'🎂', flavor:'Birthday Cake', price:'$5.49' },
+  { name:'Watermelon Wave', emoji:'🍉', flavor:'Juicy Watermelon', price:'$4.99' },
+  { name:'Peach Pout', emoji:'🍑', flavor:'Peach Fuzz', price:'$4.99' },
+];
+
+// ── RENDER FUNCTIONS ──────────────────────────────────
+
+let cartCount = 0;
+function addToCart(name) {
+  cartCount++;
+  document.querySelector('.cart-btn').textContent = `🛒 Cart (${cartCount})`;
+  const toast = document.getElementById('toast');
+  toast.textContent = `🛒 ${name} added to cart!`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// Cans
+const cansGrid = document.getElementById('cansGrid');
+flavors.forEach(f => {
+  const card = document.createElement('div');
+  card.className = 'can-card';
+  card.innerHTML = `
+    ${f.isNew ? '<span class="new-badge">NEW</span>' : ''}
+    <span class="can-emoji">${f.emoji}</span>
+    <div class="can-name">${f.name}</div>
+    <div class="can-desc">${f.desc}</div>
+    <div class="can-price">$${f.price.toFixed(2)}</div>
+    <button class="add-to-cart" onclick="addToCart('${f.name} Diet Coke')">+ Add to Cart</button>
+  `;
+  cansGrid.appendChild(card);
+});
+
+// Summer grid
+const summerGrid = document.getElementById('summerGrid');
+flavors.filter(f => summerFlavors.includes(f.name)).forEach(f => {
+  const sale = (f.price * 0.8).toFixed(2);
+  const card = document.createElement('div');
+  card.className = 'can-card';
+  card.innerHTML = `
+    <span class="new-badge" style="background:#ff9a56;color:#fff;">SALE</span>
+    <span class="can-emoji">${f.emoji}</span>
+    <div class="can-name">${f.name}</div>
+    <div class="can-desc">${f.desc}</div>
+    <div class="can-price" style="display:flex;gap:8px;justify-content:center;align-items:center;">
+      <span style="text-decoration:line-through;color:#bbb;font-size:.85rem;">$${f.price.toFixed(2)}</span>
+      <span>$${sale} ☀️</span>
+    </div>
+    <button class="add-to-cart" onclick="addToCart('${f.name} Diet Coke')">+ Add to Cart</button>
+  `;
+  summerGrid.appendChild(card);
+});
+
+// Combos
+const combosGrid = document.getElementById('combosGrid');
+combos.forEach(c => {
+  const card = document.createElement('div');
+  card.className = `combo-card ${c.class}`;
+  card.innerHTML = `
+    <span class="combo-label">${c.label}</span>
+    <span class="combo-cans">${c.cans}</span>
+    <div class="combo-title">${c.title}</div>
+    <div class="combo-desc">${c.desc}</div>
+    <div class="combo-price-row">
+      <span class="combo-original">${c.original}</span>
+      <span class="combo-sale">${c.sale}</span>
+      <span class="combo-save">${c.save}</span>
+    </div>
+    <button class="btn-primary" style="font-size:.95rem;padding:12px 28px;" onclick="addToCart('${c.title}')">Add Combo 🎁</button>
+  `;
+  combosGrid.appendChild(card);
+});
+
+// Keychains
+const kcGrid = document.getElementById('kcGrid');
+keychains.forEach(k => {
+  const card = document.createElement('div');
+  card.className = 'kc-card';
+  card.innerHTML = `
+    <span class="kc-emoji">${k.emoji}🔑</span>
+    <div class="kc-name">${k.name}</div>
+    <div class="kc-price">${k.price}</div>
+    <button class="add-to-cart" onclick="addToCart('${k.name} Keychain')">+ Add</button>
+  `;
+  kcGrid.appendChild(card);
+});
+
+// Stanley
+const stanleyGrid = document.getElementById('stanleyGrid');
+stanleys.forEach(s => {
+  const card = document.createElement('div');
+  card.className = 'stanley-card';
+  card.innerHTML = `
+    <span class="stanley-emoji">${s.emoji}</span>
+    <div class="stanley-name">${s.name}</div>
+    <div class="stanley-desc">${s.desc} · 40 oz</div>
+    <div class="stanley-price">${s.price}</div>
+    <button class="add-to-cart-dark" onclick="addToCart('${s.name} Stanley')">Add to Cart</button>
+  `;
+  stanleyGrid.appendChild(card);
+});
+
+// Lip Smackers
+const lipGrid = document.getElementById('lipGrid');
+lipSmackers.forEach(l => {
+  const card = document.createElement('div');
+  card.className = 'lip-card';
+  card.innerHTML = `
+    <span class="lip-emoji">${l.emoji}</span>
+    <div class="lip-name">${l.name}</div>
+    <div class="lip-flavor">${l.flavor}</div>
+    <div class="lip-price">${l.price}</div>
+    <button class="add-to-cart" onclick="addToCart('${l.name} Lip Smacker')">+ Add</button>
+  `;
+  lipGrid.appendChild(card);
+});
+
+// ── BUBBLES ANIMATION ──────────────────────────────────
+const bubblesContainer = document.getElementById('bubbles');
+for(let i = 0; i < 28; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 30 + 8;
+  b.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*10+6}s;
+    animation-delay:${Math.random()*10}s;
+    bottom: -50px;
+  `;
+  bubblesContainer.appendChild(b);
+}
+</script>
+</body>
+</html>
